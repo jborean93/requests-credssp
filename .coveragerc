@@ -1,0 +1,5 @@
+[paths]
+source =
+    src/requests_credssp
+    **/dist-packages/requests_credssp
+    **/site-packages/requests_credssp

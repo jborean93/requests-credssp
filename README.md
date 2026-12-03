@@ -26,7 +26,7 @@ This library supports the following CredSSP features
 
 The following Python libraries are required;
 
-* Python 3.7+
+* Python 3.9+
 * [cryptography](https://github.com/pyca/cryptography)
 * [pyspnego](https://github.com/jborean93/pyspnego)
 * [requests>=2.0.0](https://pypi.python.org/pypi/requests)
@@ -250,6 +250,24 @@ If you are receiving any errors or wish to debug the CredSSP process you should
 enable DEBUG level logs. These logs show fine grain information such as the
 protocol and cipher negotiated and each CredSSP token used in the
 authentication process.
+
+
+## Development
+
+Dependencies are managed with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv sync
+uv run pytest
+```
+
+Run `uv lock` after changing the dependencies in `pyproject.toml`.
+
+## Releasing
+
+1. Set the version in `pyproject.toml` and push a matching `v*` tag.
+2. CI builds and tests the release and attaches it to a draft GitHub release.
+3. Publishing the draft release uploads it to PyPI.
 
 
 ## Backlog

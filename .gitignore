@@ -95,3 +95,9 @@ ENV/
 
 *.pyc
 *.pyo
+
+# uv / virtualenv
+.venv/
+
+# Test results
+junit/
