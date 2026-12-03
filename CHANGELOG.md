@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.1.0 - TBD
+## 2.1.0 - 2026-12-03
 
 * Dropped Python 3.7, 3.8, 3.9, and 3.10, new minimum is 3.11
 * Added the `hostname_override` option to `HttpCredSSPAuth` to set the hostname used for the service principal name instead of the hostname in the URL
