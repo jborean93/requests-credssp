@@ -4,6 +4,9 @@
 
 * Dropped Python 3.7 and 3.8, new minimum is 3.9
 * Added the `hostname_override` option to `HttpCredSSPAuth` to set the hostname used for the service principal name instead of the hostname in the URL
+* Added type annotations and a `py.typed` marker so type checkers use them
+* Fixed `__all__` in `requests_credssp` to be a list rather than a string
+* The CredSSP `Authorization` header is now set as a `str` rather than `bytes`, the value sent is unchanged
 
 ## 2.0.0 - 2022-02-21
 

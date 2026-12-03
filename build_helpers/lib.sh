@@ -41,7 +41,7 @@ lib::setup::python_requirements() {
         echo "::group::Installing Python Requirements"
     fi
 
-    # The test and sanity tools at the versions uv.lock pins, then the wheel
+    # The test tools at the versions uv.lock pins, then the wheel
     # built in dist on its own so the tests run against what is published.
     # UV_PYTHON selects the interpreter, UV_PROJECT_ENVIRONMENT the venv path.
     echo "Installing dev dependencies"
@@ -52,23 +52,6 @@ lib::setup::python_requirements() {
         --python "${UV_PROJECT_ENVIRONMENT:-.venv}" \
         --no-deps \
         dist/requests_credssp-*.whl
-
-    if [ x"${GITHUB_ACTIONS}" = "xtrue" ]; then
-        echo "::endgroup::"
-    fi
-}
-
-lib::sanity::run() {
-    if [ x"${GITHUB_ACTIONS}" = "xtrue" ]; then
-        echo "::group::Running Sanity Checks"
-    fi
-
-    uv run --no-sync pycodestyle \
-        src/requests_credssp \
-        --max-line-length 119 \
-        --verbose \
-        --show-source \
-        --statistics
 
     if [ x"${GITHUB_ACTIONS}" = "xtrue" ]; then
         echo "::endgroup::"

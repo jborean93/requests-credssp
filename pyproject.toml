@@ -43,14 +43,59 @@ homepage = "https://github.com/jborean93/requests-credssp"
 
 [dependency-groups]
 dev = [
-    "pycodestyle",
+    # basedpyright needs 3.10+, the marker lets uv still lock the group for 3.9. CI runs it in the sanity job.
+    "basedpyright >= 1.40.2; python_version >= '3.10'",
     "pytest",
     "pytest-cov",
     "pytest-mock",
+    "ruff >= 0.17.0",
+    "types-requests",
 ]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+requests_credssp = ["py.typed"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "B",  # flake8-bugbear, likely bugs
+    "C4",  # flake8-comprehensions
+    "E",  # pycodestyle errors
+    "F",  # pyflakes
+    "I",  # isort
+    "LOG",  # flake8-logging
+    "PERF",  # perflint
+    "PIE",  # flake8-pie
+    "PT",  # flake8-pytest-style
+    "RUF",  # ruff specific rules
+    "SIM",  # flake8-simplify
+    "UP",  # pyupgrade, the typing aliases basedpyright reports as deprecated
+    "W",  # pycodestyle warnings
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["requests_credssp"]
+
+[tool.basedpyright]
+include = ["src", "tests"]
+pythonVersion = "3.9"
+extraPaths = ["src"]
+reportAny = false
+# typing.override is 3.12+, and the 3.9 floor would need typing_extensions for it.
+reportImplicitOverride = false
+reportPrivateUsage = false
+reportUnannotatedClassAttribute = false
+reportUnusedCallResult = false
+
+executionEnvironments = [
+    # pytest fixtures are parameters a test may not use, and monkeypatch.setattr takes an untyped lambda.
+    { root = "tests", extraPaths = ["src"], reportUntypedFunctionDecorator = false, reportUnusedParameter = false, reportUnknownLambdaType = false },
+]
 
 [tool.pytest.ini_options]
 testpaths = "tests"
