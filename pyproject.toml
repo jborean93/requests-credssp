@@ -6,10 +6,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "requests-credssp"
-version = "2.0.0"
+version = "2.1.0"
 description = "HTTPS CredSSP authentication with the requests library."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [
@@ -19,8 +19,6 @@ keywords = ["authentication", "auth", "microsoft", "credssp", "winrm"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -43,8 +41,7 @@ homepage = "https://github.com/jborean93/requests-credssp"
 
 [dependency-groups]
 dev = [
-    # basedpyright needs 3.10+, the marker lets uv still lock the group for 3.9. CI runs it in the sanity job.
-    "basedpyright >= 1.40.2; python_version >= '3.10'",
+    "basedpyright >= 1.40.2",
     "pytest",
     "pytest-cov",
     "pytest-mock",
@@ -83,10 +80,10 @@ known-first-party = ["requests_credssp"]
 
 [tool.basedpyright]
 include = ["src", "tests"]
-pythonVersion = "3.9"
+pythonVersion = "3.11"
 extraPaths = ["src"]
 reportAny = false
-# typing.override is 3.12+, and the 3.9 floor would need typing_extensions for it.
+# typing.override is 3.12+, and the 3.11 floor would need typing_extensions for it.
 reportImplicitOverride = false
 reportPrivateUsage = false
 reportUnannotatedClassAttribute = false
