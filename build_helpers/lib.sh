@@ -41,14 +41,17 @@ lib::setup::python_requirements() {
         echo "::group::Installing Python Requirements"
     fi
 
-    echo "Upgrading baseline packages"
-    python -m pip install --upgrade pip setuptools wheel
+    # The test and sanity tools at the versions uv.lock pins, then the wheel
+    # built in dist on its own so the tests run against what is published.
+    # UV_PYTHON selects the interpreter, UV_PROJECT_ENVIRONMENT the venv path.
+    echo "Installing dev dependencies"
+    uv sync --locked --no-install-project
 
     echo "Installing requests-credssp"
-    python -m pip install .
-
-    echo "Install test requirements"
-    python -m pip install -r requirements-test.txt
+    uv pip install \
+        --python "${UV_PROJECT_ENVIRONMENT:-.venv}" \
+        --no-deps \
+        dist/requests_credssp-*.whl
 
     if [ x"${GITHUB_ACTIONS}" = "xtrue" ]; then
         echo "::endgroup::"
@@ -60,8 +63,9 @@ lib::sanity::run() {
         echo "::group::Running Sanity Checks"
     fi
 
-    python -m pycodestyle \
-        requests_credssp \
+    uv run --no-sync pycodestyle \
+        src/requests_credssp \
+        --max-line-length 119 \
         --verbose \
         --show-source \
         --statistics
@@ -76,7 +80,7 @@ lib::tests::run() {
         echo "::group::Running Tests"
     fi
 
-    python -m pytest \
+    uv run --no-sync python -m pytest \
         --verbose \
         --junitxml junit/test-results.xml \
         --cov requests_credssp \
