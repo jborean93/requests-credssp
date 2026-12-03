@@ -177,7 +177,7 @@ older protocols like so;
 import requests
 from requests_credssp import HttpCredSSPAuth
 
-credssp_auth = HttpCredSSPAuth('domain\\user', 'password', disable_tlsv1_2=True)
+credssp_auth = HttpCredSSPAuth("domain\\user", "password", disable_tlsv1_2=True)
 r = requests.get("https://server:5986/wsman", auth=credssp_auth)
 ```
 
@@ -219,19 +219,19 @@ from requests_credssp import HttpCredSSPAuth
 # build the auth request and sent an empty message to authenticate
 hostname = "server"
 session = requests.Session()
-session.auth = HttpCredSSPAuth('domain\\user', 'password')
+session.auth = HttpCredSSPAuth("domain\\user", "password")
 
-request = requests.Request('POST', "https://%s:5986/wsman" % server, data=None)
+request = requests.Request("POST", "https://%s:5986/wsman" % server, data=None)
 prepared_request = self.session.prepare_request(request)
 response = session.send(prepared_request)
 
 context = session.auth.contexts[hostname]
 # encrypt the message using the wrap command
-message = b'hi server'
+message = b"hi server"
 encrypted_message = context.wrap(message)
 
 # send the encrypted message and get the encrypted response
-request = requests.Request('POST', 'https://server:5986/wsman', data=encrypted_message)
+request = requests.Request("POST", "https://server:5986/wsman", data=encrypted_message)
 prepared_request = self.session.prepare_request(request)
 response = session.send(prepared_request)
 

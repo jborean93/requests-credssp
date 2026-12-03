@@ -27,6 +27,36 @@ on:
 permissions: {}
 
 jobs:
+  sanity:
+    name: sanity
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read  # Repo checkout
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      with:
+        enable-cache: false
+        python-version: '3.14'
+
+    # The sanity checks give the same result on any Python, basedpyright checks
+    # against the pythonVersion in pyproject.toml, so they only run once rather
+    # than on every test matrix entry.
+    - name: Install dev dependencies
+      run: uv sync --locked --no-install-project
+
+    - name: Run ruff check
+      run: uv run --no-sync ruff check .
+
+    - name: Run ruff format
+      run: uv run --no-sync ruff format . --check
+
+    - name: Run basedpyright
+      run: uv run --no-sync basedpyright --warnings
+
   build:
     name: build sdist and universal wheel
     runs-on: ubuntu-latest

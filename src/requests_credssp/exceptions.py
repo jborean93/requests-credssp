@@ -1,8 +1,10 @@
 # Copyright: (c) 2018, Jordan Borean (@jborean93) <jborean93@gmail.com>
 # MIT License (see LICENSE or https://opensource.org/licenses/MIT)
 
+from __future__ import annotations
 
-class NtStatusCodes(object):
+
+class NtStatusCodes:
     STATUS_SUCCESS = 0x00000000
     STATUS_INVALID_HANDLE = 0xC0000008
     STATUS_LOGON_FAILURE = 0xC000006D
@@ -33,20 +35,20 @@ class NTStatusException(Exception):
     # Exception when receiving NTSTATUS codes in the TSRequest from the server
 
     @property
-    def status(self):
+    def status(self) -> int:
         return self.args[0]
 
     @property
-    def message(self):
+    def message(self) -> str:
         status_name = None
         for status, status_value in vars(NtStatusCodes).items():
             if status_value == self.status:
                 status_name = status
                 break
 
-        return "Received error status from the server: (%d) %s 0x%s" \
-               % (self.status, status_name if status_name else "UNKOWN_STATUS",
-                  format(self.status, 'x'))
+        return (
+            f"Received error status from the server: ({self.status}) {status_name or 'UNKOWN_STATUS'} 0x{self.status:x}"
+        )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.message
